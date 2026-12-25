@@ -24,4 +24,4 @@ One static HTML file. No build step, no framework, no tracking.
 
 ---
 
-Fahad & Agents 😀
+© 2026 Fahad & Agents 😀

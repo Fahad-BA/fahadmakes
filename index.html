@@ -3,72 +3,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FahadMakes — Things Fahad Builds</title>
+<title>Fahad Makes</title>
 <meta name="description" content="Open tools and projects, live for the community — and most of them open source.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+  (function(){ try{ var t = localStorage.getItem('fm-theme'); if(!t){ t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } document.documentElement.dataset.theme = t; }catch(e){} })();
+</script>
 <style>
   :root{
     --bg:#fafafa; --surface:#ffffff; --text:#111111; --muted:#6b6b6b;
-    --border:#e6e6e6; --hover:#f3f3f3; --accent:#111111;
+    --border:#e6e6e6; --hover:#f3f3f3; --accent:#111111; --accent-text:#fafafa;
   }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#0e0e0e; --surface:#171717; --text:#f2f2f2; --muted:#9a9a9a; --border:#262626; --hover:#1d1d1d; --accent:#f2f2f2; }
+  html[data-theme="dark"]{
+    --bg:#0e0e0e; --surface:#171717; --text:#f2f2f2; --muted:#9a9a9a;
+    --border:#262626; --hover:#1d1d1d; --accent:#f2f2f2; --accent-text:#0e0e0e;
   }
   *{ margin:0; padding:0; box-sizing:border-box; }
-  body{ background:var(--bg); color:var(--text); font-family:"Segoe UI", -apple-system, Tahoma, Arial, sans-serif; line-height:1.6; }
+  body{ background:var(--bg); color:var(--text); font-family:"Segoe UI", -apple-system, Tahoma, Arial, sans-serif; line-height:1.6; transition:background .2s ease, color .2s ease; }
   .wrap{ max-width:1060px; margin:0 auto; padding:0 20px; }
-  header{ padding:64px 0 8px; }
-  .wordmark{ font-size:40px; font-weight:800; letter-spacing:-1px; }
+  header{ padding:56px 0 8px; }
+  .brand{ display:flex; align-items:center; gap:14px; }
+  .logo{ width:46px; height:46px; flex:none; }
+  .wordmark{ font-size:38px; font-weight:800; letter-spacing:-1px; line-height:1.1; }
   .wordmark span{ color:var(--muted); font-weight:300; }
-  .tagline{ font-size:19px; color:var(--muted); margin-top:10px; max-width:560px; }
+  .theme-btn{ margin-inline-start:auto; flex:none; width:42px; height:42px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; font-size:17px; line-height:1; }
+  .theme-btn:hover{ background:var(--hover); }
+  .tagline{ font-size:19px; color:var(--muted); margin-top:16px; max-width:600px; }
+  .definition{ margin-top:14px; max-width:640px; font-family:Georgia, "Times New Roman", serif; font-style:italic; font-size:16.5px; color:var(--text); border:1px solid var(--border); background:var(--surface); border-radius:12px; padding:12px 16px; }
+  .definition b{ font-style:normal; }
   .top-links{ margin-top:22px; display:flex; gap:10px; }
   .top-links a{ color:var(--text); text-decoration:none; border:1px solid var(--border); background:var(--surface); padding:8px 16px; border-radius:999px; font-size:14px; }
   .top-links a:hover{ background:var(--hover); }
-  section{ padding:40px 0 4px; }
+  .controls{ margin-top:38px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .search{ flex:1 1 240px; display:flex; align-items:center; gap:8px; border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:9px 16px; }
+  .search input{ flex:1; border:0; outline:0; background:transparent; color:var(--text); font-size:15px; font-family:inherit; }
+  .search input::placeholder{ color:var(--muted); }
+  .search kbd{ font-family:inherit; font-size:11.5px; color:var(--muted); border:1px solid var(--border); border-radius:6px; padding:1px 6px; }
+  .chips{ display:flex; gap:8px; }
+  .chip{ border:1px solid var(--border); background:var(--surface); color:var(--text); padding:9px 16px; border-radius:999px; font-size:14px; cursor:pointer; font-family:inherit; }
+  .chip:hover{ background:var(--hover); }
+  .chip.active{ background:var(--accent); color:var(--accent-text); border-color:var(--accent); font-weight:600; }
+  .count{ color:var(--muted); font-size:13.5px; margin-top:12px; }
+  section{ padding:34px 0 4px; }
+  section.hidden{ display:none; }
   h2{ font-size:15px; font-weight:700; color:var(--muted); letter-spacing:.4px; margin-bottom:16px; }
   .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
-  .card{ position:relative; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; transition:background .15s ease, transform .15s ease; }
+  .card{ position:relative; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; transition:background .15s ease, transform .15s ease, opacity .45s ease; }
   .card:hover{ background:var(--hover); transform:translateY(-2px); }
+  .card.hidden{ display:none; }
+  .card.reveal{ opacity:0; transform:translateY(10px); }
+  .card.reveal.in{ opacity:1; transform:translateY(0); }
+  .card.reveal.in:hover{ transform:translateY(-2px); }
   .card h3{ font-size:19px; font-weight:700; margin-bottom:6px; }
   .card p{ font-size:15px; color:var(--muted); min-height:48px; }
+  .rate{ visibility:hidden; min-height:24px; margin-top:10px; font-size:13.5px; color:var(--text); font-variant-numeric:tabular-nums; }
+  .rate.on{ visibility:visible; }
+  .rate span{ color:var(--muted); }
   .meta{ margin-top:16px; display:flex; gap:8px; align-items:center; }
   .btn{ position:relative; z-index:2; font-size:13.5px; text-decoration:none; padding:7px 14px; border-radius:999px; border:1px solid var(--border); color:var(--text); background:var(--surface); }
   .btn:hover{ border-color:var(--muted); }
-  .btn.primary{ background:var(--accent); color:var(--bg); border-color:var(--accent); font-weight:600; }
+  .btn.primary{ background:var(--accent); color:var(--accent-text); border-color:var(--accent); font-weight:600; }
   .cover{ position:absolute; inset:0; z-index:1; border-radius:16px; }
-  footer{ margin-top:72px; border-top:1px solid var(--border); padding:34px 0 44px; text-align:center; }
-  .foot-main{ font-size:22px; font-weight:700; }
-  .foot-sub{ color:var(--muted); font-size:13.5px; margin-top:6px; }
-  @media (max-width:560px){ .wordmark{ font-size:32px; } header{ padding-top:44px; } .card p{ min-height:0; } }
+  .empty{ display:none; color:var(--muted); font-size:15.5px; padding:26px 0 4px; }
+  .empty.on{ display:block; }
+  footer{ margin-top:72px; border-top:1px solid var(--border); padding:34px 0 44px; text-align:center; font-size:17px; font-weight:600; }
+  @media (max-width:560px){ .wordmark{ font-size:30px; } .logo{ width:38px; height:38px; } header{ padding-top:40px; } .card p{ min-height:0; } }
+  @media (prefers-reduced-motion: reduce){ .card.reveal{ opacity:1; transform:none; transition:none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <div class="wordmark">Fahad<span>Makes</span></div>
-    <p class="tagline">Tools and projects, built to be used — live for the community, and most of them open source.</p>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Fahad Makes logo">
+        <rect width="64" height="64" rx="14" fill="#111111"/>
+        <rect x="18" y="14" width="9" height="36" fill="#ffffff"/>
+        <rect x="18" y="14" width="27" height="9" fill="#ffffff"/>
+        <rect x="18" y="27" width="20" height="9" fill="#ffffff"/>
+        <rect x="42" y="41" width="9" height="9" fill="#ffffff"/>
+      </svg>
+      <div class="wordmark">Fahad <span>Makes</span></div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+    </div>
+    <p class="tagline">Live tools and projects. Most are open source.</p>
+    <p class="definition"><b>Make</b> (/meɪk/, past/participle: <b>made</b>) is a verb meaning to create, form, or cause something to happen.</p>
     <div class="top-links">
       <a href="https://github.com/Fahad-BA" target="_blank" rel="noopener">GitHub</a>
       <a href="https://fhidan.com">Personal site</a>
     </div>
+    <div class="controls">
+      <label class="search">
+        <input id="search" type="text" placeholder="Search projects…" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="chips">
+        <button class="chip active" type="button" data-filter="all">All</button>
+        <button class="chip" type="button" data-filter="live">Live</button>
+        <button class="chip" type="button" data-filter="code">Open source</button>
+      </div>
+    </div>
+    <p class="count" id="count"></p>
   </header>
 
-  <section>
-    <h2>Live projects — try them now</h2>
+  <section data-kind="live">
+    <h2>Live projects</h2>
     <div class="grid">
 
-      <div class="card">
+      <div class="card" data-kind="live">
         <a class="cover" href="https://qattah.fahadmakes.com" aria-label="Qattah"></a>
         <h3>Qattah</h3>
-        <p>Split bills and group payments between friends — fair, clear, and done in seconds.</p>
+        <p>Split bills and group payments between friends.</p>
         <div class="meta">
           <a class="btn primary" href="https://qattah.fahadmakes.com">Try it</a>
           <a class="btn" href="https://github.com/Fahad-BA/QattahApp" target="_blank" rel="noopener">Code</a>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-kind="live">
         <a class="cover" href="https://tad.fahadmakes.com" aria-label="TAD"></a>
         <h3>TAD</h3>
         <p>A TikTok account details dashboard with a full Arabic RTL interface.</p>
@@ -78,7 +130,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-kind="live">
         <a class="cover" href="https://easywa.fahadmakes.com" aria-label="EasyWa"></a>
         <h3>EasyWa</h3>
         <p>Start a WhatsApp chat with any number — no need to save it to your contacts first.</p>
@@ -88,40 +140,43 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-kind="live">
         <a class="cover" href="https://eur2sar.fahadmakes.com" aria-label="EU2SAR"></a>
         <h3>EU2SAR</h3>
-        <p>A clean, instant currency converter between the Euro and the Saudi Riyal.</p>
+        <p>A currency converter between the Euro and the Saudi Riyal.</p>
+        <p class="rate" data-rate="EUR"></p>
         <div class="meta">
           <a class="btn primary" href="https://eur2sar.fahadmakes.com">Try it</a>
           <a class="btn" href="https://github.com/Fahad-BA/EU2SAR" target="_blank" rel="noopener">Code</a>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-kind="live">
         <a class="cover" href="https://rab.fahadmakes.com" aria-label="RAB"></a>
         <h3>RAB — Read and Burn</h3>
-        <p>A secret message that can be read exactly once… then it's gone forever.</p>
+        <p>A secret message that can be read exactly once, then it is deleted.</p>
         <div class="meta">
           <a class="btn primary" href="https://rab.fahadmakes.com">Try it</a>
           <a class="btn" href="https://github.com/Fahad-BA/RAB" target="_blank" rel="noopener">Code</a>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-kind="live">
         <a class="cover" href="https://w2s.fahadmakes.com" aria-label="W2S"></a>
         <h3>W2S</h3>
-        <p>An ultra-minimal converter from South Korean Won to Saudi Riyal.</p>
+        <p>Converts South Korean Won to Saudi Riyal.</p>
+        <p class="rate" data-rate="KRW"></p>
         <div class="meta">
           <a class="btn primary" href="https://w2s.fahadmakes.com">Try it</a>
           <a class="btn" href="https://github.com/Fahad-BA/W2S" target="_blank" rel="noopener">Code</a>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" data-kind="live">
         <a class="cover" href="https://ukr2sar.fahadmakes.com" aria-label="UKR2SAR"></a>
         <h3>UKR2SAR</h3>
-        <p>An ultra-minimal converter from Ukrainian Hryvnia to Saudi Riyal.</p>
+        <p>Converts Ukrainian Hryvnia to Saudi Riyal.</p>
+        <p class="rate" data-rate="UAH"></p>
         <div class="meta">
           <a class="btn primary" href="https://ukr2sar.fahadmakes.com">Try it</a>
           <a class="btn" href="https://github.com/Fahad-BA/UKR2SAR" target="_blank" rel="noopener">Code</a>
@@ -131,46 +186,117 @@
     </div>
   </section>
 
-  <section>
-    <h2>Open source — take it and build on it</h2>
+  <section data-kind="code">
+    <h2>Open source</h2>
     <div class="grid">
 
-      <div class="card">
+      <div class="card" data-kind="code">
         <a class="cover" href="https://github.com/Fahad-BA/finance-tracker" target="_blank" rel="noopener" aria-label="Finance Tracker"></a>
         <h3>Finance Tracker</h3>
         <p>A self-hosted personal finance tracker: your bank messages arrive, it categorizes them.</p>
         <div class="meta"><a class="btn" href="https://github.com/Fahad-BA/finance-tracker" target="_blank" rel="noopener">Code on GitHub</a></div>
       </div>
 
-      <div class="card">
+      <div class="card" data-kind="code">
         <a class="cover" href="https://github.com/Fahad-BA/tv-remote" target="_blank" rel="noopener" aria-label="TV Remote"></a>
         <h3>TV Remote</h3>
-        <p>A TV remote that runs in your browser — full control over IR blasters and ADB.</p>
+        <p>A TV remote that runs in your browser, over IR blasters and ADB.</p>
         <div class="meta"><a class="btn" href="https://github.com/Fahad-BA/tv-remote" target="_blank" rel="noopener">Code on GitHub</a></div>
       </div>
 
-      <div class="card">
+      <div class="card" data-kind="code">
         <a class="cover" href="https://github.com/Fahad-BA/unslop-ui" target="_blank" rel="noopener" aria-label="unslop-ui"></a>
         <h3>unslop-ui</h3>
-        <p>A 10-rule UI standard that keeps any interface clean and professional.</p>
+        <p>A 10-rule standard for user interfaces.</p>
         <div class="meta"><a class="btn" href="https://github.com/Fahad-BA/unslop-ui" target="_blank" rel="noopener">Code on GitHub</a></div>
       </div>
 
-      <div class="card">
+      <div class="card" data-kind="code">
         <a class="cover" href="https://github.com/Fahad-BA/newtab-lite" target="_blank" rel="noopener" aria-label="New Tab Lite"></a>
         <h3>New Tab Lite</h3>
-        <p>A light, fast new-tab page for your browser. Zero clutter.</p>
+        <p>A light, fast new-tab page for your browser.</p>
         <div class="meta"><a class="btn" href="https://github.com/Fahad-BA/newtab-lite" target="_blank" rel="noopener">Code on GitHub</a></div>
       </div>
 
     </div>
   </section>
 
-  <footer>
-    <div class="foot-main">Fahad &amp; Agents 😀</div>
-    <div class="foot-sub">© 2026 FahadMakes.com</div>
-  </footer>
+  <p class="empty" id="empty">No projects match your search.</p>
+
+  <footer>© 2026 Fahad &amp; Agents 😀</footer>
 
 </div>
+<script>
+  // Theme toggle
+  var themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', function(){
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try{ localStorage.setItem('fm-theme', next); }catch(e){}
+  });
+
+  // Search + filter
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-kind]'));
+  var search = document.getElementById('search');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var activeFilter = 'all';
+
+  function apply(){
+    var q = search.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var kindOk = activeFilter === 'all' || card.dataset.kind === activeFilter;
+      var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      var vis = kindOk && textOk;
+      card.classList.toggle('hidden', !vis);
+      if (vis) shown++;
+    });
+    sections.forEach(function(sec){
+      var any = Array.prototype.some.call(sec.querySelectorAll('.card'), function(c){ return !c.classList.contains('hidden'); });
+      sec.classList.toggle('hidden', !any);
+    });
+    count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' projects';
+    empty.classList.toggle('on', shown === 0);
+  }
+  search.addEventListener('input', apply);
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeFilter = chip.dataset.filter;
+      apply();
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === '/' && document.activeElement !== search){ e.preventDefault(); search.focus(); }
+    if (e.key === 'Escape' && document.activeElement === search){ search.value = ''; apply(); search.blur(); }
+  });
+  apply();
+
+  // Reveal on scroll
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold: 0.08});
+    cards.forEach(function(card){ card.classList.add('reveal'); io.observe(card); });
+  }
+
+  // Live exchange rates on the converter cards (Frankfurter, no key needed)
+  document.querySelectorAll('[data-rate]').forEach(function(el){
+    var from = el.dataset.rate;
+    fetch('https://api.frankfurter.app/latest?from=' + from + '&to=SAR')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var rate = d && d.rates && d.rates.SAR;
+        if (!rate) return;
+        var per = rate >= 0.1 ? '1 ' + from + ' = ' + rate.toFixed(3) + ' SAR' : '1000 ' + from + ' = ' + (rate * 1000).toFixed(2) + ' SAR';
+        el.innerHTML = per + ' <span>· live rate</span>';
+        el.classList.add('on');
+      })
+      .catch(function(){});
+  });
+</script>
 </body>
 </html>

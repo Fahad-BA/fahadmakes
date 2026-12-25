@@ -8,7 +8,6 @@ The landing page for **[fahadmakes.com](https://fahadmakes.com)** — a showcase
 
 | Project | What it does | Live |
 |---|---|---|
-| مخّي (Mukhi) | Free-text thought capture that links your ideas together | [brain.fhidan.com](https://brain.fhidan.com) |
 | Qattah | Split bills and group payments fairly | [qattah.fahadmakes.com](https://qattah.fahadmakes.com) |
 | TAD | TikTok account details dashboard, Arabic RTL | [tad.fahadmakes.com](https://tad.fahadmakes.com) |
 | EasyWa | Start a WhatsApp chat with any number, no saving needed | [easywa.fahadmakes.com](https://easywa.fahadmakes.com) |

@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>FahadMakes</title>
 <meta name="description" content="Open tools and projects, live for the community — and most of them open source.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -25,7 +25,7 @@
   .brand{ display:flex; align-items:center; gap:14px; }
   .logo{ width:46px; height:46px; flex:none; }
   .wordmark{ font-size:38px; font-weight:800; letter-spacing:-1px; line-height:1.1; }
-  .wordmark span{ color:var(--muted); font-weight:300; }
+  .wordmark > span{ color:var(--muted); font-weight:400; }
   .theme-btn{ flex:none; width:42px; height:42px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; font-size:17px; line-height:1; }
   .theme-btn:hover{ background:var(--hover); }
   .icon-btn{ flex:none; width:42px; height:42px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); display:inline-flex; align-items:center; justify-content:center; text-decoration:none; }
@@ -85,6 +85,7 @@
 
   /* Motion pack (interactive upgrade, 2026-12-25) */
   html{ scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+  html, body{ touch-action:manipulation; }
   ::-webkit-scrollbar{ width:10px; height:10px; }
   ::-webkit-scrollbar-thumb{ background:var(--border); border-radius:8px; border:2px solid var(--bg, transparent); }
   ::-webkit-scrollbar-track{ background:transparent; }
@@ -490,8 +491,8 @@
   var clockEl = document.getElementById('clock');
   function tickClock(){
     if(!clockEl) return;
-    try{ clockEl.textContent = new Date().toLocaleTimeString('en-GB', { timeZone:'Asia/Riyadh', hour12:false }); }
-    catch(e){ clockEl.textContent = new Date().toLocaleTimeString('en-GB', { hour12:false }); }
+    try{ clockEl.textContent = new Date().toLocaleTimeString('en-US', { timeZone:'Asia/Riyadh', hour:'numeric', minute:'2-digit', second:'2-digit', hour12:true }); }
+    catch(e){ clockEl.textContent = new Date().toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit', second:'2-digit', hour12:true }); }
   }
   tickClock(); setInterval(tickClock, 1000);
   // Ticker built from the real cards (+ FX rates once loaded)

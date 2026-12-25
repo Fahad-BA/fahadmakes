@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FahadMakes — فهد يصنع</title>
+<meta name="description" content="أدوات ومشاريع مفتوحة للمجتمع: تطبيقات حيّة تعمل الآن، وكودها متاح للجميع.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#fafafa; --surface:#ffffff; --text:#111111; --muted:#6b6b6b;
+    --border:#e6e6e6; --hover:#f3f3f3; --accent:#111111;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0e0e0e; --surface:#171717; --text:#f2f2f2; --muted:#9a9a9a; --border:#262626; --hover:#1d1d1d; --accent:#f2f2f2; }
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ background:var(--bg); color:var(--text); font-family:"Segoe UI", Tahoma, -apple-system, Arial, sans-serif; line-height:1.6; }
+  .wrap{ max-width:1060px; margin:0 auto; padding:0 20px; }
+  header{ padding:64px 0 8px; }
+  .wordmark{ font-size:40px; font-weight:800; letter-spacing:-1px; direction:ltr; text-align:right; }
+  .wordmark span{ color:var(--muted); font-weight:300; }
+  .tagline{ font-size:19px; color:var(--muted); margin-top:10px; max-width:560px; }
+  .top-links{ margin-top:22px; display:flex; gap:10px; }
+  .top-links a{ color:var(--text); text-decoration:none; border:1px solid var(--border); background:var(--surface); padding:8px 16px; border-radius:999px; font-size:14px; }
+  .top-links a:hover{ background:var(--hover); }
+  section{ padding:40px 0 4px; }
+  h2{ font-size:15px; font-weight:700; color:var(--muted); letter-spacing:.4px; margin-bottom:16px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+  .card{ position:relative; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; transition:background .15s ease, transform .15s ease; }
+  .card:hover{ background:var(--hover); transform:translateY(-2px); }
+  .card h3{ font-size:19px; font-weight:700; margin-bottom:6px; }
+  .card h3 .lat{ direction:ltr; unicode-bidi:embed; }
+  .card p{ font-size:15px; color:var(--muted); min-height:48px; }
+  .meta{ margin-top:16px; display:flex; gap:8px; align-items:center; }
+  .btn{ position:relative; z-index:2; font-size:13.5px; text-decoration:none; padding:7px 14px; border-radius:999px; border:1px solid var(--border); color:var(--text); background:var(--surface); }
+  .btn:hover{ border-color:var(--muted); }
+  .btn.primary{ background:var(--accent); color:var(--bg); border-color:var(--accent); font-weight:600; }
+  .cover{ position:absolute; inset:0; z-index:1; border-radius:16px; }
+  footer{ margin-top:72px; border-top:1px solid var(--border); padding:34px 0 44px; text-align:center; }
+  .foot-main{ font-size:22px; font-weight:700; direction:ltr; }
+  .foot-sub{ color:var(--muted); font-size:13.5px; margin-top:6px; }
+  @media (max-width:560px){ .wordmark{ font-size:32px; } header{ padding-top:44px; } .card p{ min-height:0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="wordmark">Fahad<span>Makes</span></div>
+    <p class="tagline">أدوات ومشاريع صُنعت لتُستخدم — حيّة للمجتمع الآن، وكود أغلبها مفتوح للجميع.</p>
+    <div class="top-links">
+      <a href="https://github.com/Fahad-BA" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://fhidan.com">الموقع الشخصي</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>مشاريع حيّة — جرّبها الآن</h2>
+    <div class="grid">
+
+      <div class="card">
+        <a class="cover" href="https://brain.fhidan.com" aria-label="مخّي"></a>
+        <h3>مخّي</h3>
+        <p>دوّن أفكارك بنص حر — بدون تصنيف ولا مجلدات — والمخّ يربطها ببعضها.</p>
+        <div class="meta"><a class="btn primary" href="https://brain.fhidan.com">جرّبها</a></div>
+      </div>
+
+      <div class="card">
+        <a class="cover" href="https://qattah.fahadmakes.com" aria-label="قطّة"></a>
+        <h3>قطّة <span class="lat">Qattah</span></h3>
+        <p>تقسيم الفواتير والقطّات بين الأصدقاء، بحساب واضح للكل من أول مرة.</p>
+        <div class="meta">
+          <a class="btn primary" href="https://qattah.fahadmakes.com">جرّبها</a>
+          <a class="btn" href="https://github.com/Fahad-BA/QattahApp" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="cover" href="https://tad.fahadmakes.com" aria-label="TAD"></a>
+        <h3><span class="lat">TAD</span></h3>
+        <p>لوحة تفاصيل حسابات تيك توك بواجهة عربية كاملة من اليمين لليسار.</p>
+        <div class="meta">
+          <a class="btn primary" href="https://tad.fahadmakes.com">جرّبها</a>
+          <a class="btn" href="https://github.com/Fahad-BA/TAD" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="cover" href="https://easywa.fahadmakes.com" aria-label="EasyWa"></a>
+        <h3><span class="lat">EasyWa</span></h3>
+        <p>ابدأ محادثة واتساب مع أي رقم، بدون ما تحفظه في جهات اتصالك.</p>
+        <div class="meta">
+          <a class="btn primary" href="https://easywa.fahadmakes.com">جرّبها</a>
+          <a class="btn" href="https://github.com/Fahad-BA/EasyWa" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="cover" href="https://eur2sar.fahadmakes.com" aria-label="EU2SAR"></a>
+        <h3><span class="lat">EU2SAR</span></h3>
+        <p>محوّل فوري ونظيف بين اليورو والريال السعودي، باتجاهين.</p>
+        <div class="meta">
+          <a class="btn primary" href="https://eur2sar.fahadmakes.com">جرّبها</a>
+          <a class="btn" href="https://github.com/Fahad-BA/EU2SAR" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="cover" href="https://rab.fahadmakes.com" aria-label="RAB"></a>
+        <h3><span class="lat">RAB</span> — اقرأ واحرق</h3>
+        <p>رسالة سرّية تُقرأ مرة واحدة فقط… ثم تُحرق نهائيًا.</p>
+        <div class="meta">
+          <a class="btn primary" href="https://rab.fahadmakes.com">جرّبها</a>
+          <a class="btn" href="https://github.com/Fahad-BA/RAB" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="cover" href="https://w2s.fahadmakes.com" aria-label="W2S"></a>
+        <h3><span class="lat">W2S</span></h3>
+        <p>محوّل بسيط من الوون الكوري الجنوبي إلى الريال السعودي.</p>
+        <div class="meta">
+          <a class="btn primary" href="https://w2s.fahadmakes.com">جرّبها</a>
+          <a class="btn" href="https://github.com/Fahad-BA/W2S" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <a class="cover" href="https://ukr2sar.fahadmakes.com" aria-label="UKR2SAR"></a>
+        <h3><span class="lat">UKR2SAR</span></h3>
+        <p>محوّل بسيط من الهريفنيا الأوكرانية إلى الريال السعودي.</p>
+        <div class="meta">
+          <a class="btn primary" href="https://ukr2sar.fahadmakes.com">جرّبها</a>
+          <a class="btn" href="https://github.com/Fahad-BA/UKR2SAR" target="_blank" rel="noopener">الكود</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>كود مفتوح — خذه وابنِ عليه</h2>
+    <div class="grid">
+
+      <div class="card">
+        <a class="cover" href="https://github.com/Fahad-BA/finance-tracker" target="_blank" rel="noopener" aria-label="Finance Tracker"></a>
+        <h3><span class="lat">Finance Tracker</span></h3>
+        <p>متتبّع مصاريف شخصي باستضافة ذاتية: رسائل البنك توصله، وهو يصنّفها.</p>
+        <div class="meta"><a class="btn" href="https://github.com/Fahad-BA/finance-tracker" target="_blank" rel="noopener">الكود على GitHub</a></div>
+      </div>
+
+      <div class="card">
+        <a class="cover" href="https://github.com/Fahad-BA/tv-remote" target="_blank" rel="noopener" aria-label="TV Remote"></a>
+        <h3><span class="lat">TV Remote</span></h3>
+        <p>ريموت تلفزيون يعمل من المتصفح — تحكّم كامل عبر الأشعة تحت الحمراء وADB.</p>
+        <div class="meta"><a class="btn" href="https://github.com/Fahad-BA/tv-remote" target="_blank" rel="noopener">الكود على GitHub</a></div>
+      </div>
+
+      <div class="card">
+        <a class="cover" href="https://github.com/Fahad-BA/unslop-ui" target="_blank" rel="noopener" aria-label="unslop-ui"></a>
+        <h3><span class="lat">unslop-ui</span></h3>
+        <p>معيار واجهات من عشر قواعد عملية يخلّي أي واجهة نظيفة ومحترفة.</p>
+        <div class="meta"><a class="btn" href="https://github.com/Fahad-BA/unslop-ui" target="_blank" rel="noopener">الكود على GitHub</a></div>
+      </div>
+
+      <div class="card">
+        <a class="cover" href="https://github.com/Fahad-BA/newtab-lite" target="_blank" rel="noopener" aria-label="New Tab Lite"></a>
+        <h3><span class="lat">New Tab Lite</span></h3>
+        <p>صفحة تبويب جديد خفيفة وسريعة لمتصفحك، بدون أي زحمة.</p>
+        <div class="meta"><a class="btn" href="https://github.com/Fahad-BA/newtab-lite" target="_blank" rel="noopener">الكود على GitHub</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-main">Fahad &amp; Agents 😀</div>
+    <div class="foot-sub">© 2026 FahadMakes.com</div>
+  </footer>
+
+</div>
+</body>
+</html>

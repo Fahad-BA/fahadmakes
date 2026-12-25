@@ -82,6 +82,49 @@
   footer{ margin-top:72px; border-top:1px solid var(--border); padding:34px 0 44px; text-align:center; font-size:17px; }
   @media (max-width:560px){ .wordmark{ font-size:30px; } .logo{ width:38px; height:38px; } header{ padding-top:40px; } .card p{ min-height:0; } }
   @media (prefers-reduced-motion: reduce){ .card.reveal{ opacity:1; transform:none; transition:none; } }
+
+  /* Motion pack (interactive upgrade, 2026-12-25) */
+  html{ scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-thumb{ background:var(--border); border-radius:8px; border:2px solid var(--bg, transparent); }
+  ::-webkit-scrollbar-track{ background:transparent; }
+  .logo{ transition:transform .3s cubic-bezier(.2,.7,.2,1); }
+  .logo:hover{ transform:rotate(-4deg) scale(1.05); }
+  .wordmark .ch{ display:inline-block; opacity:0; transform:translateY(16px) rotate(3deg); animation:chIn .55s cubic-bezier(.2,.7,.2,1) forwards; animation-delay:var(--d, 0s); }
+  @keyframes chIn{ to{ opacity:1; transform:none; } }
+  .definition .w{ opacity:0; animation:wIn .45s ease forwards; animation-delay:var(--d, 0s); }
+  @keyframes wIn{ to{ opacity:1; } }
+  .icon-btn{ transition:transform .18s ease, background .15s ease, color .15s ease; }
+  .icon-btn:hover{ transform:translateY(-2px); }
+  .icon-btn:active{ transform:scale(.9); }
+  .theme-btn{ transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+  .theme-btn:hover{ transform:rotate(180deg); }
+  .btn{ transition:transform .15s ease, border-color .15s ease, background .15s ease; }
+  .btn:active{ transform:scale(.96); }
+  .chip{ transition:transform .15s ease, background .15s ease, color .15s ease; }
+  .chip:active{ transform:scale(.95); }
+  .stats{ display:flex; gap:30px; margin-top:20px; }
+  .stat b{ display:block; font-size:27px; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .stat span{ font-size:13px; color:var(--muted); }
+  .ticker{ margin-top:24px; border:1px solid var(--border); border-radius:999px; background:var(--surface); display:flex; align-items:stretch; overflow:hidden; }
+  .tick-clock{ flex:none; display:flex; align-items:center; padding:9px 16px; border-inline-end:1px solid var(--border); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .tick-clock span{ color:var(--muted); font-weight:400; margin-inline-start:6px; }
+  .tick-track{ flex:1; overflow:hidden; display:flex; align-items:center; -webkit-mask-image:linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image:linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .tick-move{ display:flex; white-space:nowrap; animation:tickmove 36s linear infinite; }
+  .ticker:hover .tick-move{ animation-play-state:paused; }
+  .tick-move span{ padding:0 20px; font-size:13.5px; color:var(--muted); }
+  .tick-move b{ color:var(--text); font-weight:600; }
+  @keyframes tickmove{ to{ transform:translateX(-50%); } }
+  .rv{ opacity:0; transform:translateY(12px); transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+  .rv.in{ opacity:1; transform:none; }
+  .card.pop{ animation:pop .38s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes pop{ 0%{ opacity:0; transform:translateY(10px) scale(.98); } 100%{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){
+    .wordmark .ch, .definition .w{ opacity:1; animation:none; }
+    .tick-move{ animation:none; }
+    .rv{ opacity:1; transform:none; transition:none; }
+    .card.pop{ animation:none; }
+  }
 </style>
 </head>
 <body>
@@ -105,6 +148,12 @@
       </div>
     </div>
     <p class="definition"><b>Make</b> (/meɪk/, past/participle: <b>made</b>) is a verb meaning to create, form, or cause something to happen.</p>
+
+    <div class="stats">
+      <div class="stat"><b data-count="15">15</b><span>Projects</span></div>
+      <div class="stat"><b data-count="9">9</b><span>Live</span></div>
+      <div class="stat"><b data-count="6">6</b><span>Open source</span></div>
+    </div>
     <div class="controls">
       <div class="chips">
         <button class="chip active" type="button" data-filter="all">All</button>
@@ -114,6 +163,10 @@
     </div>
     <p class="count" id="count"></p>
   </header>
+  <div class="ticker" aria-hidden="true">
+    <div class="tick-clock">RIYADH<span id="clock">--:--:--</span></div>
+    <div class="tick-track"><div class="tick-move" id="tickMove"></div></div>
+  </div>
 
   <section data-kind="live">
     <h2>Live projects</h2>
@@ -384,6 +437,135 @@
       })
       .catch(function(){ status.textContent = 'Something went wrong. Please try again later.'; })
       .finally(function(){ sendBtn.disabled = false; });
+  });
+})();
+</script>
+
+<script>
+// Motion pack: kinetic type, live clock, ticker, counters, tilt, filter pop
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function splitInto(el, cls, base, step){
+    Array.prototype.slice.call(el.childNodes).forEach(function(node){
+      if(node.nodeType === 3){
+        var frag = document.createDocumentFragment();
+        node.textContent.split('').forEach(function(c){
+          if(c === ' '){ frag.appendChild(document.createTextNode(' ')); return; }
+          var sp = document.createElement('span');
+          sp.className = cls; sp.textContent = c;
+          sp.style.setProperty('--d', (base) + 's'); base += step;
+          frag.appendChild(sp);
+        });
+        el.replaceChild(frag, node);
+      } else if(node.nodeType === 1){ splitInto(node, cls, base, step); base += node.textContent.length * step; }
+    });
+    return base;
+  }
+  if(!reduce){
+    var wm = document.querySelector('.wordmark');
+    if(wm) splitInto(wm, 'ch', 0.05, 0.045);
+    var def = document.querySelector('.definition');
+    if(def){
+      // word-level split for the definition line
+      (function splitWords(el, delay){
+        Array.prototype.slice.call(el.childNodes).forEach(function(node){
+          if(node.nodeType === 3){
+            var frag = document.createDocumentFragment();
+            node.textContent.split(/(\s+)/).forEach(function(part){
+              if(!part) return;
+              if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+              var sp = document.createElement('span');
+              sp.className = 'w'; sp.textContent = part;
+              sp.style.setProperty('--d', delay + 's'); delay += 0.05;
+              frag.appendChild(sp);
+            });
+            el.replaceChild(frag, node);
+          } else if(node.nodeType === 1){ delay = splitWords(node, delay); }
+        });
+        return delay;
+      })(def, 0.55);
+    }
+  }
+  // Live Riyadh clock
+  var clockEl = document.getElementById('clock');
+  function tickClock(){
+    if(!clockEl) return;
+    try{ clockEl.textContent = new Date().toLocaleTimeString('en-GB', { timeZone:'Asia/Riyadh', hour12:false }); }
+    catch(e){ clockEl.textContent = new Date().toLocaleTimeString('en-GB', { hour12:false }); }
+  }
+  tickClock(); setInterval(tickClock, 1000);
+  // Ticker built from the real cards (+ FX rates once loaded)
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var half = cards.map(function(c){
+    var h = c.querySelector('h3');
+    var sec = c.closest('section');
+    var kind = (sec && sec.getAttribute('data-kind') === 'live') ? 'LIVE' : 'OPEN SOURCE';
+    return '<span><b>' + (h ? h.textContent : '') + '</b> &middot; ' + kind + '</span>';
+  }).join('');
+  var tm = document.getElementById('tickMove');
+  if(tm) tm.innerHTML = half + half;
+  setTimeout(function(){
+    var rates = Array.prototype.slice.call(document.querySelectorAll('.rate.on')).map(function(r){ return '<span>' + r.textContent + '</span>'; });
+    if(rates.length && tm) tm.innerHTML = (half + rates.join('')) + (half + rates.join(''));
+  }, 4000);
+  // Counters + heading reveals
+  function runCounts(){
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      if(reduce){ el.textContent = target; return; }
+      var t0 = null;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 900);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        if(p < 1) requestAnimationFrame(step); else el.textContent = target;
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var statsEl = document.querySelector('.stats');
+  if('IntersectionObserver' in window && !reduce){
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); if(e.target === statsEl) runCounts(); io2.unobserve(e.target); }
+      });
+    }, { threshold: .3 });
+    document.querySelectorAll('h2').forEach(function(h){ h.classList.add('rv'); io2.observe(h); });
+    if(statsEl) io2.observe(statsEl);
+  } else if(statsEl){ runCounts(); }
+  // Card tilt (fine pointers only)
+  if(window.matchMedia('(pointer:fine)').matches && !reduce){
+    cards.forEach(function(c){
+      c.addEventListener('pointermove', function(ev){
+        var r = c.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - .5;
+        var y = (ev.clientY - r.top) / r.height - .5;
+        c.style.transition = 'transform .08s ease-out';
+        c.style.transform = 'perspective(900px) rotateX(' + (-y * 5).toFixed(2) + 'deg) rotateY(' + (x * 5).toFixed(2) + 'deg) translateY(-2px)';
+      });
+      c.addEventListener('pointerleave', function(){
+        c.style.transition = 'transform .45s cubic-bezier(.2,.7,.2,1)';
+        c.style.transform = '';
+      });
+    });
+  }
+  // Filter changes animate in
+  document.querySelectorAll('.chip').forEach(function(ch){
+    ch.addEventListener('click', function(){
+      setTimeout(function(){
+        var vis = cards.filter(function(c){ return !c.classList.contains('hidden') && c.offsetParent !== null; });
+        vis.forEach(function(c, i){
+          c.classList.remove('pop');
+          void c.offsetWidth;
+          c.style.animationDelay = (i * 35) + 'ms';
+          c.classList.add('pop');
+          c.addEventListener('animationend', function h(){
+            c.classList.remove('pop'); c.style.animationDelay = '';
+            c.removeEventListener('animationend', h);
+          });
+        });
+      }, 40);
+    });
   });
 })();
 </script>
